@@ -40,7 +40,7 @@ jobs:
     if: needs.check.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # When called after a data refresh, build the latest main (which includes the bot's commit),
           # not the commit the calling run started from.
