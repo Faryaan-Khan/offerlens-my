@@ -15,16 +15,16 @@
   "author": "Faryaan Khan",
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "typescript": "~7.0",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "@tabler/core": "^1.7.5",
-    "@tabler/icons-webfont": "^3.54.0",
-    "apexcharts": "^8.9.2"
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tabler/core": "^1.8.1",
+    "@tabler/icons-webfont": "^3.55.0",
+    "apexcharts": "^8.10.0"
   },
   "type": "module",
   "private": "true",
