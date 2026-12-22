@@ -3,7 +3,7 @@ import { computePay, grossForMonthlyNet, type PayBreakdown } from '../../lib/pay
 import { MY_RATES } from '../../data/rates';
 import { esc, money, money2, pct } from '../../lib/format';
 import { $, numVal } from '../dom';
-import { palette, renderChart } from '../charts';
+import { palette, renderChart, renderDonut } from '../charts';
 import { getState, setState } from '../store';
 import type ApexCharts from 'apexcharts';
 
@@ -67,11 +67,11 @@ export const calculatorView: View = {
             <div class="text-secondary small" id="out-tax-sub"></div>
           </div></div></div>
 
-          <div class="col-md-5"><div class="card h-100">
+          <div class="col-md-5 col-lg-12 col-xl-5"><div class="card h-100">
             <div class="card-header"><h3 class="card-title">Where a month's pay goes</h3></div>
             <div class="card-body"><div id="chart-donut" class="chart-md"></div></div>
           </div></div>
-          <div class="col-md-7"><div class="card h-100">
+          <div class="col-md-7 col-lg-12 col-xl-7"><div class="card h-100">
             <div class="card-header"><h3 class="card-title">Payslip breakdown</h3></div>
             <div class="table-responsive">
               <table class="table table-vcenter card-table" id="out-table" aria-label="Payslip breakdown"></table>
@@ -135,14 +135,11 @@ export const calculatorView: View = {
       const series = [b.monthly.net, b.monthly.epf, round(b.monthly.socso + b.monthly.eis), b.monthly.tax];
       if (donut) donut.updateSeries(series);
       else
-        donut = renderChart($('#chart-donut'), {
-          chart: { type: 'donut', height: 260 },
+        donut = renderDonut($('#chart-donut'), {
           series,
           labels: ['Take-home', 'EPF', 'SOCSO + EIS', 'Income tax (PCB)'],
           colors: [p.primary, p.green, p.yellow, p.red],
-          legend: { show: true, position: 'bottom' },
-          stroke: { width: 0 },
-          plotOptions: { pie: { donut: { size: '72%', labels: { show: true, total: { show: true, label: 'Gross', formatter: () => money(b.monthly.gross) } } } } },
+          plotOptions: { pie: { donut: { labels: { name: { formatter: (n: string) => n.replace(' (PCB)', '') }, value: { formatter: (v: string) => money2(Number(v)) }, total: { label: 'Gross', formatter: () => money(b.monthly.gross) } } } } },
           tooltip: { y: { formatter: (v: number) => money2(v) } },
         });
       if (donut) donut.updateOptions({ plotOptions: { pie: { donut: { labels: { total: { formatter: () => money(b.monthly.gross) } } } } } }, false, false);

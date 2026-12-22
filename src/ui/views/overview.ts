@@ -4,7 +4,7 @@ import { evaluateOffers } from '../../lib/offers';
 import { computeStats, STAGE_LABELS } from '../../lib/tracker';
 import { esc, money, money2, pct } from '../../lib/format';
 import { $ } from '../dom';
-import { palette, renderChart } from '../charts';
+import { palette, renderChart, renderDonut } from '../charts';
 import { effectiveCities, getMarket, getState, isDemoData, setState } from '../store';
 import { defaultState } from '../../lib/storage';
 import { DEFAULT_CITIES } from '../../data/cities';
@@ -117,14 +117,11 @@ export const overviewView: View = {
     }
     if (s.applications.length) {
       const labels = Object.keys(stats.byStage).filter((k) => stats.byStage[k as keyof typeof stats.byStage] > 0);
-      renderChart($('#ov-pipeline', host), {
-        chart: { type: 'donut', height: 260 },
+      renderDonut($('#ov-pipeline', host), {
         series: labels.map((k) => stats.byStage[k as keyof typeof stats.byStage]),
         labels: labels.map((k) => STAGE_LABELS[k as keyof typeof STAGE_LABELS]),
         colors: labels.map((k) => ({ wishlist: p.muted, applied: p.primary, assessment: p.purple, interview: p.orange, offer: p.green, rejected: p.red })[k] ?? p.muted),
-        legend: { show: true, position: 'bottom' },
-        stroke: { width: 0 },
-        plotOptions: { pie: { donut: { size: '70%', labels: { show: true, total: { show: true, label: 'Tracked' } } } } },
+        plotOptions: { pie: { donut: { labels: { total: { label: 'Tracked' } } } } },
       });
     }
   },

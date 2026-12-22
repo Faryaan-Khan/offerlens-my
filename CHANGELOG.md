@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - ApexCharts 8, TypeScript 7 and newer GitHub Actions (Pages, Node setup, artifacts).
 
+### Fixed
+
+- Donut charts are no longer cut off at the top, at rest or when a slice is clicked.
+- Hovering a slice of the pay donut shows a ringgit amount instead of a bare number,
+  and the text in the middle no longer runs into the ring.
+- "Applied" and "Assessment" have clearly different colours in light mode.
+
 ## [1.1.0] - 2026-11-25
 
 ### Added

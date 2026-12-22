@@ -293,6 +293,33 @@ test.describe('settings & data', () => {
   });
 });
 
+test.describe('donut charts', () => {
+  for (const { hash, id } of [
+    { hash: '#/take-home', id: 'chart-donut' },
+    { hash: '#/', id: 'ov-pipeline' },
+  ]) {
+    test(`${id} is drawn fully inside its canvas`, { tag: '@mobile' }, async ({ page }) => {
+      await open(page, hash);
+      const slices = page.locator(`#${id} .apexcharts-pie-area`);
+      await expect(slices.first()).toBeVisible();
+      /** Smallest gap between the ring and the canvas edge; negative means it is cut off. */
+      const gap = () =>
+        page.locator(`#${id} svg.apexcharts-svg`).evaluate((svg) => {
+          const box = svg.getBoundingClientRect();
+          const gaps = [...svg.querySelectorAll('.apexcharts-pie-area')].flatMap((s) => {
+            const r = s.getBoundingClientRect();
+            return [r.top - box.top, r.left - box.left, box.right - r.right, box.bottom - r.bottom];
+          });
+          return Math.min(...gaps);
+        });
+      await expect.poll(gap).toBeGreaterThanOrEqual(0);
+      await slices.last().dispatchEvent('mousedown');
+      await page.waitForTimeout(400); // let any click animation finish
+      expect(await gap()).toBeGreaterThanOrEqual(0);
+    });
+  }
+});
+
 test.describe('theme', () => {
   test('dark-mode toggle switches data-bs-theme and persists', async ({ page }) => {
     await open(page, '#/');

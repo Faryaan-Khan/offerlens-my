@@ -17,7 +17,7 @@ export const palette = () => {
     green: '#22C55E',
     orange: '#F97316',
     red: '#EF4444',
-    purple: dark ? '#7FA493' : '#1A3E30',
+    purple: dark ? '#7FA493' : '#5F8A78',
     cyan: '#0EA5E9',
     yellow: '#EAB308',
     muted: dark ? '#4B5E55' : '#C9D3CE',
@@ -54,6 +54,22 @@ export function renderChart(el: Element | null, options: ApexCharts.ApexOptions)
   chart.render();
   active.add(chart);
   return chart;
+}
+
+/**
+ * Donut chart with a labelled total in the middle. The negative grid padding in
+ * baseOptions() trims space around axis charts, but it pushes a donut past the
+ * edge of its canvas, so it is reset here. Slices don't grow on click for the same reason.
+ */
+export function renderDonut(el: Element | null, options: ApexCharts.ApexOptions): ApexCharts | undefined {
+  const donut: ApexCharts.ApexOptions = {
+    chart: { type: 'donut', height: 260 },
+    grid: { padding: { top: 4, right: 0, bottom: 0, left: 0 } },
+    legend: { show: true, position: 'bottom' },
+    stroke: { width: 0 },
+    plotOptions: { pie: { expandOnClick: false, donut: { size: '72%', labels: { show: true, name: { fontSize: '13px', offsetY: -6 }, value: { fontSize: '17px', offsetY: 4 }, total: { show: true, fontSize: '13px' } } } } },
+  };
+  return renderChart(el, deepMerge(donut, options));
 }
 
 export function destroyCharts(): void {
